@@ -1,0 +1,71 @@
+import java.util.*;
+
+
+class Sensor{
+   String codigo;
+  double temperatura;
+
+Sensor(String codigo, double temperatura){
+  this.codigo = codigo;
+  this.temperatura = temperatura;
+}
+  public String toString(){
+      return "(" + codigo + "-" + temperatura + ")";
+  }
+
+}
+
+class Estacao{
+  String nome;
+  List<Sensor> sensores;
+
+Estacao(String nome){
+this.nome = nome;
+this.sensores = new ArrayList<>();
+
+}
+
+void adicionarsensores(Sensor j){
+  sensores.add(j);
+}
+
+void get(int indice){
+System.out.print(sensores.get(indice));
+}
+
+void remover(int indice){
+  System.out.print(sensores.remove(indice));
+}
+
+void contains(Sensor k){
+  System.out.print(sensores.contains(k));
+}
+
+void size(){
+  System.out.print(sensores.size());
+}
+
+void set(int indice, Sensor l){
+  System.out.print(sensores.set(indice, l));
+}
+}
+
+public class Main {
+    public static void main(String[] args) {
+      System.out.println("Hello, World!");
+
+      Estacao estacao1 = new Estacao("Aleatorio");
+      Sensor sensor1 = new Sensor("123", 7.5);
+      Sensor sensor2 = new Sensor("154", 8.5);
+
+      estacao1.adicionarsensores(sensor1);
+      estacao1.get(0);
+      estacao1.remover(0);
+      estacao1.contains(sensor1);
+      estacao1.adicionarsensores(sensor1);
+      estacao1.size();
+      estacao1.set(0, sensor2);
+      estacao1.get(0);
+      
+    }
+}

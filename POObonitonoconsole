@@ -1,0 +1,457 @@
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+interface AcoesVideo {
+    void play(boolean isVip, Propaganda propaganda);
+    void pause();
+    void like();   
+}
+
+class Video implements AcoesVideo {
+    private String titulo;
+    private int avaliacao;   
+    private int views;
+    private int curtidas;
+    private boolean reproducao;
+    private int totAvaliacoes;
+    private static int totalVideos = 0;
+    private int somaAvaliacoes;
+
+    Video(String titulo) {
+        this.titulo = titulo;
+        this.avaliacao = 0;  
+        this.views = 0;
+        this.curtidas = 0;
+        this.reproducao = false;
+        this.totAvaliacoes = 0;
+        this.somaAvaliacoes = 0;
+        Video.totalVideos++;
+    }
+// os metodos get e sets
+    public String getTitulo() {
+        return titulo;
+    }                                         
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public int getAvaliacao() {
+        return avaliacao;
+    }
+
+    public void avaliar(int nota) {
+
+        if (nota < 0 || nota > 10) {
+    System.out.println("A avaliacao deve estar entre 0 e 10.");
+
+} else {                 // alterado: coloquei no bloco else. por: Hanna
+    this.totAvaliacoes++;
+    this.somaAvaliacoes += nota;
+    this.avaliacao = this.somaAvaliacoes / this.totAvaliacoes;
+
+    System.out.println("Avaliacao registrada: " + nota);
+    System.out.println("Nova media: " + avaliacao);
+    System.out.println("Quantidade de avaliacoes: " + totAvaliacoes);
+}
+    }
+
+    public int getViews() {
+        return views;
+    }
+
+    public void setViews(int views) {
+        if (views >= 0) {      // validacao dentro dos contrutor ok
+            this.views = views;
+        }
+    }
+
+    public int getCurtidas() {
+        return curtidas;
+    }
+
+    public void setCurtidas(int curtidas) {
+        if (curtidas >= 0) {    //condicao dento do if
+            this.curtidas = curtidas;
+        }
+    }
+
+    public boolean isReproducao() {
+        return reproducao;
+    }
+
+    public void setReproducao(boolean reproducao) {
+        this.reproducao = reproducao;
+    }
+
+    public static int getTotalVideos() {
+        return totalVideos;
+    }
+
+@Override
+    public void play(boolean isVip, Propaganda propaganda) {
+        if (!isVip) {
+            propaganda.exibir();
+        } else {
+            System.out.println("A conta e Vip! Usuario insento de propaganda");
+        }
+
+        this.reproducao = true;
+        this.views++;
+        System.out.println("Assistindo ao video: " + this.titulo + " Views: " + this.views);
+    }
+    @Override
+    public void pause() {
+        if (this.reproducao) {
+            this.reproducao = false;
+            System.out.println("Video pausado:" + this.titulo );
+        } else {
+            System.out.println("O video ja esta pausado.");
+        }
+    }    
+    @Override
+    public void like() {
+        this.curtidas++;
+        System.out.println("Curtido! Total de curtidas: " + this.curtidas);
+    }
+
+    @Override
+    public String toString() {
+        return "Video {titulo: " + titulo + ", avaliacao: " + avaliacao +
+               ", views: " + views + ", curtidas: " + curtidas +
+               ", reproducao: " + reproducao + "}";
+    }
+}  
+
+class VideoShort extends Video {
+
+    VideoShort(String titulo) {
+        super(titulo);
+    }
+
+    @Override
+    public void play(boolean isVip, Propaganda propaganda) {
+        if (!isVip) {
+            System.out.println(" O ANUNCIO E OBRIGATORIO NO SHORT");
+            propaganda.exibir();
+        } else {
+            System.out.println("A CONTA E VIP E NAO CONTEM PROPAGANDAS");
+        }
+
+        setReproducao(true);
+        setViews(getViews() + 1);
+        System.out.println(" Reproduzindo Short: " + getTitulo() + " Views: " + getViews());
+    }
+
+    @Override
+    public void pause() {
+        if (isReproducao()) {
+            setReproducao(false);
+            System.out.println("Short pausado:" + getTitulo() );
+        } else {
+            System.out.println("O Short ja esta pausado.");
+        }
+    }
+
+    
+
+    @Override
+    public void like() {
+        setCurtidas(getCurtidas() + 1);
+        System.out.println("Curtido! Total de curtidas: " + getCurtidas());
+    }
+
+    @Override
+    public String toString() {
+        return "Short {titulo: " + getTitulo() + ", avaliacao: " + getAvaliacao() +
+               ", views: " + getViews() + ", curtidas: " + getCurtidas() +
+               ", reproducao: " + isReproducao() + "}";
+    }
+}
+
+abstract class Pessoas {
+    private String nome;
+    private int idade;   
+    private String sexo;
+    private float experiencia;
+
+    public Pessoas(String nome, int idade, String sexo) {
+        this.nome = nome;
+        this.idade = idade;    
+        this.sexo = sexo;
+        this.experiencia = 0;
+    }
+
+    public abstract void imprimir();
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public int getIdade() {
+        return idade;
+    }
+
+    public void setIdade(int idade) {
+        this.idade = idade;
+    }
+
+    public String getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
+    }
+
+    public float getExperiencia() {
+        return experiencia;                   
+    }
+
+    public void setExperiencia(float experiencia) {
+        if (experiencia >= 0) {
+            this.experiencia = experiencia;
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Pessoas {nome: " + nome + ", idade: " + idade + ", sexo: " + sexo + ", experiencia: " + experiencia + "}";
+    }
+}
+
+class Vip extends Pessoas {  
+    public Vip(String nome, int idade, String sexo) {
+        super(nome, idade, sexo);
+    }
+
+    @Override
+    public void imprimir() {
+        System.out.println("Nome da pessoa VIP e " + getNome() +
+                           ", a idade e " + getIdade() +
+                           ", o sexo e " + getSexo());
+    }
+
+    @Override
+    public String toString() {
+        return "Vip {nome: " + getNome() + ", idade: " + getIdade() +
+               ", sexo: " + getSexo() + ", experiencia: " + getExperiencia() + "}";
+    }
+}
+
+class Inscrito extends Pessoas {  
+
+    public Inscrito(String nome, int idade, String sexo) {
+        super(nome, idade, sexo);
+    }
+
+    @Override
+    public void imprimir() {
+        System.out.println("Usuario " + getNome() + " se inscreveu no canal.");
+    }
+}
+
+final class Propaganda {
+    private LocalDate data;
+    private final int tempo;
+    private final String titulo;
+
+    Propaganda(LocalDate data, int tempo, String titulo) {
+        this.data = data;
+        this.tempo = tempo;
+        this.titulo = titulo;
+    }
+
+    public void exibir() {
+        System.out.println("========================================");
+        System.out.println("ANUNCIO: " + this.titulo);
+        System.out.println("Aguarde " + tempo + " segundos...");
+
+        try {
+            Thread.sleep(tempo * 1000L);
+            System.out.println("Anuncio encerrado!");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("A propaganda foi interrompida.");
+        }
+        System.out.println("========================================");
+    }
+
+    @Override
+    public String toString() {
+        return "Propaganda {data: " + data + ", tempo: " + tempo + "s, titulo: " + titulo + "}";
+    }
+}
+final class Playlist {
+    private String nome;
+    private ArrayList<Video> videos;
+
+    public Playlist(String nome) {
+        this.nome = nome;
+        this.videos = new ArrayList<>();
+    }
+
+    public void adicionarVideo(Video video) {
+        if (video != null) {
+            videos.add(video);
+            System.out.println("Video adicionado a playlist!");
+        } else {
+            System.out.println("Nao e possivel adicionar um video invalido!");
+        }
+    }
+
+    public void removerVideo(Video video) {
+        if (videos.remove(video)) {
+            System.out.println("Video removido da playlist!");
+        } else {
+            System.out.println("Video nao encontrado na playlist!");
+        }
+    }
+
+    public void listarVideos() {
+        System.out.println("----------------------------------------");
+        System.out.println("PLAYLIST: " + nome);
+
+        for (Video video : videos) {
+            if (video != null) {
+                System.out.println(" - " + video.getTitulo());
+            }
+        }
+        System.out.println("----------------------------------------");
+    }
+
+    public int getQuantidadeVideos() {
+        return videos.size();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("========================================\n                YOUTUBE                 \n          CADASTRO DE USUARIO           \n========================================\n");
+
+        System.out.print("Digite o seu nome: ");
+        String nomeDigitado = scanner.nextLine();
+
+        System.out.print("Digite a sua idade: ");
+        int idadeDigitada = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.print("Digite o seu sexo: ");
+        String sexoDigitado = scanner.nextLine();
+
+        //FARIA
+
+        Vip vip1 = new Vip(nomeDigitado, idadeDigitada, sexoDigitado);
+        Inscrito inscrito1 = new Inscrito(nomeDigitado, idadeDigitada, sexoDigitado);
+        Propaganda propaganda1 = new Propaganda(LocalDate.of(2026, 11, 10), 2, "base da virginia");
+
+        System.out.print("\n----------------------------------------\n            DADOS DO USUARIO            \n----------------------------------------\nNome: " + vip1.getNome() + "\nIdade: " + vip1.getIdade() + "\nSexo: " + vip1.getSexo() + "\nExperiencia: " + vip1.getExperiencia() + "\n");
+
+        System.out.print("\n----------------------------------------\n                 LOGIN                  \n----------------------------------------\nVoce e vip?\n1 - Sim\n2 - Nao\nEscolha: ");
+        String opcaoUsuario = scanner.nextLine();
+        boolean statusVip = false;
+
+        //FARIA
+
+        switch (opcaoUsuario) {
+            case "1":
+                statusVip = true;
+                System.out.print("Acesso VIP confirmado!\n");
+                vip1.imprimir();
+                vip1.setExperiencia(vip1.getExperiencia() + 1);
+                System.out.print("Experiencia do VIP: " + vip1.getExperiencia() + "\n");
+                break;
+            case "2":
+                statusVip = false;
+                System.out.print("Conta gratuita.\n");
+                break;
+            default:
+                statusVip = false;
+                System.out.print("Opcao invalida, indo de conta gratuita.\n");
+                break;
+        }
+
+        //FARIA
+
+        System.out.print("\n----------------------------------------\n            ESCOLHER VIDEO              \n----------------------------------------\nQual video voce quer assistir? ");
+        String nomeVideo = scanner.nextLine();
+
+        System.out.print("Tipo de midia:\n1 - Video Longo\n2 - Short\nOpcao: ");
+        int tipoOpcao = scanner.nextInt();
+        scanner.nextLine();
+
+        Video videoAssistido = null;
+
+        switch (tipoOpcao) {
+            case 1:
+                videoAssistido = new Video(nomeVideo);
+                break;
+            case 2:
+                videoAssistido = new VideoShort(nomeVideo);
+                break;
+            default:
+                System.out.print("Opcao invalida! Criando video normal...\n");
+                videoAssistido = new Video(nomeVideo);
+                break;
+        }
+
+        System.out.print("\n----------------------------------------\n               PLAYER                   \n----------------------------------------\n");
+        videoAssistido.play(statusVip, propaganda1);
+        videoAssistido.like();
+
+        System.out.print("\nAvalie o video de 0 a 10: ");
+        int nota = scanner.nextInt();
+        scanner.nextLine();
+        videoAssistido.avaliar(nota);
+
+        System.out.print("\nDeseja pausar o video?\n1 - Sim\n2 - Nao\nEscolha: ");
+        String opcaoPausa = scanner.nextLine();
+        switch (opcaoPausa) {
+            case "1":
+                videoAssistido.pause();
+                break;
+            default:
+                System.out.print("Video continua rodando...\n");
+                break;
+        }
+
+        if (statusVip) {
+            vip1.setExperiencia(vip1.getExperiencia() + 1);
+        }
+
+        System.out.print("\n----------------------------------------\n               INSCRICAO                \n----------------------------------------\nGostaria de se inscrever no canal?\n1 - Sim\n2 - Nao\nEscolha: ");
+        String opcaoInscricao = scanner.nextLine();
+        boolean statusInscrito = false;
+
+        switch (opcaoInscricao) {
+            case "1":
+                statusInscrito = true;
+                inscrito1.imprimir();
+                inscrito1.setExperiencia(inscrito1.getExperiencia() + 1);
+                break;
+            case "2":
+                statusInscrito = false;
+                System.out.print("Voce nao se inscreveu no canal.\n");
+                break;
+            default:
+                statusInscrito = false;
+                System.out.print("Opcao invalida, nao inscrito.\n");
+                break;
+        }
+
+        Playlist playlist1 = new Playlist("Meus favoritos");
+        playlist1.adicionarVideo(videoAssistido);
+        playlist1.listarVideos();
+
+        System.out.print("\n========================================\n             RESUMO FINAL               \n========================================\nUsuario: " + vip1.getNome() + "\nIdade: " + vip1.getIdade() + " | Sexo: " + vip1.getSexo() + "\nVIP: " + (statusVip ? "Sim" : "Nao") + " | Inscrito: " + (statusInscrito ? "Sim" : "Nao") + "\nExp. VIP: " + vip1.getExperiencia() + " | Exp. Inscrito: " + inscrito1.getExperiencia() + "\nVideo: " + videoAssistido.getTitulo() + "\nViews: " + videoAssistido.getViews() + " | Curtidas: " + videoAssistido.getCurtidas() + "\nAvaliacao: " + videoAssistido.getAvaliacao() + "\nReproduzindo: " + (videoAssistido.isReproducao() ? "Sim" : "Nao") + "\nTotal de videos: " + Video.getTotalVideos() + "\nQtd na playlist: " + playlist1.getQuantidadeVideos() + "\n========================================\n");
+
+        scanner.close();
+    }
+}
