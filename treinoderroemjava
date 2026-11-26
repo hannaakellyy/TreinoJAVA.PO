@@ -1,0 +1,28 @@
+import java.util.*;
+
+class Conta{
+  public static void depositar(double saldo, double valor){
+    if(valor > 0){
+      saldo = saldo + valor;
+      System.out.print("Depósito feito! Novo saldo: " + saldo);
+      }else{
+        throw new ArithmeticException("Nao e possivel fazer o deposito");
+      }
+  }
+}
+
+public class Main {
+    public static void main(String[] args) {
+      System.out.println("Hello, World!");
+        
+        try{
+       Conta.depositar(200.50, 0);
+        }
+        catch (ArithmeticException erro){
+          System.out.print(erro.getMessage());
+
+        }
+
+      
+    }
+}
