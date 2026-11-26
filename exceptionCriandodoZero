@@ -1,0 +1,39 @@
+import java.util.*;
+
+class DepositoException extends Exception{
+  private String mensagem;
+
+DepositoException(String mensagem){
+  this.mensagem = mensagem;
+}
+public String getMessage(){
+  return this.mensagem;
+}
+}
+
+class Conta{
+  public static void depositar(double saldo, double valor) throws DepositoException{
+    
+    saldo = saldo + valor;
+    if(valor >0){
+      System.out.print("desposito realizado!" + saldo);
+    }
+    else{
+      throw new DepositoException("nao e possivel fazer o deposito");
+  }
+  }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+      System.out.println("Hello, World!");
+    
+    try{
+    Conta.depositar(20.5, 30.6);
+    }
+    catch(DepositoException erro){
+      System.out.print(erro.getMessage());
+    }
+    }
+    }
